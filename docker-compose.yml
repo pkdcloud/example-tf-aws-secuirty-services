@@ -1,0 +1,18 @@
+services:
+  terraform:
+    build: .
+    entrypoint: /work/scripts/entrypoint.sh
+    working_dir: /work
+    volumes:
+      - .:/work
+      - ~/.aws:/root/.aws:ro
+    environment:
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+      - AWS_SESSION_TOKEN
+      - TF_MODULE
+      - TF_WORKSPACE_NAME
+      - TF_COMMAND
+      - TF_BACKEND_BUCKET
+      - TF_BACKEND_REGION
+      - TF_BACKEND_DYNAMODB_TABLE
